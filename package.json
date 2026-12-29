@@ -1,0 +1,19 @@
+{
+  "name": "safelink-vn",
+  "version": "2.1.0",
+  "private": true,
+  "description": "SafeLink VN — Kiểm tra nguy cơ URL lừa đảo ngoại tuyến",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check docs/safelink_engine.js",
+    "lint": "node --check server.js && node --check docs/safelink_engine.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

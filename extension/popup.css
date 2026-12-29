@@ -1,0 +1,158 @@
+body {
+  margin: 0;
+  width: 372px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: #f4f7fb;
+  color: #0f172a;
+}
+* { box-sizing: border-box; }
+.ext-wrap { padding: 14px; }
+.ext-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ext-brand { display: flex; align-items: center; gap: 8px; }
+.ext-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+.ext-logo svg { width: 15px; height: 15px; }
+.ext-sub { margin: 7px 0 10px; font-size: 12px; color: #475569; line-height: 1.45; }
+textarea {
+  width: 100%;
+  border: 1px solid #94a3b8;
+  border-radius: 10px;
+  padding: 9px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  resize: vertical;
+}
+textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+.ext-actions { display: flex; gap: 8px; margin-top: 8px; }
+.btn-primary {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px;
+  border: 0;
+  border-radius: 9px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-primary:hover:not(:disabled) { background: #1e40af; }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.btn-primary.is-loading { opacity: 0.85; cursor: wait; }
+.btn-primary.is-loading::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: extSpin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes extSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes extFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ext-res.is-anim {
+  animation: extFadeIn 150ms ease-out;
+}
+.btn-ghost {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn-ghost:hover { background: #e2e8f0; }
+.pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pill-low { background: #dcfce7; color: #166534; }
+.pill-medium { background: #fef3c7; color: #92400e; }
+.pill-high { background: #fee2e2; color: #991b1b; }
+.pill-info { background: #dbeafe; color: #1e40af; }
+.ext-res {
+  margin-top: 12px;
+  padding: 11px;
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+.ext-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ext-dom { font-size: 11.5px; font-weight: 600; color: #334155; font-family: ui-monospace, Menlo, monospace; }
+.ext-lbl { margin: 8px 0 4px; font-size: 13px; font-weight: 700; line-height: 1.35; }
+.ext-sc { margin: 0 0 6px; font-size: 12px; color: #475569; }
+.ext-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: #334155; line-height: 1.45; }
+.ext-list li { margin: 3px 0; }
+.hover-box {
+  margin-top: 12px;
+  padding: 10px 11px;
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 12px;
+}
+.hover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.hover-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.pill-off { background: #e2e8f0; color: #475569; }
+.mode-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px;
+  background: #eef2f7;
+  border-radius: 9px;
+}
+.mode-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+.mode-btn:hover { color: #0f172a; }
+.mode-btn.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+.hover-hint {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.4;
+}

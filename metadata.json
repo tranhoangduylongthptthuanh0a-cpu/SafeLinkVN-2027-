@@ -1,0 +1,5 @@
+{
+  "name": "SafeLink VN — Kiểm tra URL ngoại tuyến",
+  "description": "Hệ thống hỗ trợ nhận diện nguy cơ lừa đảo của URL bằng đặc trưng chuỗi và học máy, giải thích kết quả bằng tiếng Việt, chạy hoàn toàn ngoại tuyến.",
+  "requestFramePermissions": []
+}
