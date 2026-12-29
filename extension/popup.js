@@ -2,6 +2,7 @@
   const statusEl = document.getElementById("ext-status");
   const urlEl = document.getElementById("ext-url");
   const checkBtn = document.getElementById("ext-check");
+  const pasteBtn = document.getElementById("ext-paste");
   const clearBtn = document.getElementById("ext-clear");
   const resBox = document.getElementById("ext-result");
   const badgeEl = document.getElementById("ext-badge");
@@ -216,6 +217,8 @@
     })
     .then((data) => {
       model = data;
+      statusEl.textContent = "Sẵn sàng";
+      statusEl.className = "pill pill-low";
       return data;
     })
     .catch(() => {
@@ -239,7 +242,7 @@
     checkBtn.classList.toggle("is-loading", loading);
     checkBtn.disabled = loading || modelFailed;
     checkBtn.setAttribute("aria-busy", loading ? "true" : "false");
-    checkBtn.textContent = loading ? "Đang phân tích…" : "Phân tích ngay";
+    checkBtn.textContent = loading ? "Đang kiểm tra…" : "Kiểm tra ngay";
   }
 
   function nextFrame() {
@@ -349,6 +352,28 @@
   }
 
   checkBtn.addEventListener("click", runCheck);
+  if (pasteBtn) {
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const txt = await navigator.clipboard.readText();
+          if (txt && txt.trim()) {
+            urlEl.value = txt.trim().slice(0, 2048);
+            urlEl.focus();
+            return;
+          }
+        }
+      } catch {}
+      urlEl.focus();
+      badgeEl.className = "pill pill-info";
+      badgeEl.textContent = "HƯỚNG DẪN";
+      domEl.textContent = "";
+      lblEl.textContent = "Không tự đọc được bộ nhớ tạm — hãy nhấn Ctrl+V (hoặc Cmd+V) để dán đường dẫn.";
+      scEl.textContent = "";
+      listEl.replaceChildren();
+      showResultBox();
+    });
+  }
   clearBtn.addEventListener("click", () => {
     urlEl.value = "";
     resBox.hidden = true;
